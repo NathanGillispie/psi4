@@ -34,6 +34,7 @@
 #include "psi4/libmints/basewavefunction.h"
 
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 #include <memory>
 #include <map>
@@ -65,6 +66,7 @@ extern double fac[MAX_FAC];
 namespace psi {
 
 class Matrix;
+class MatrixFactory;
 class Vector;
 class OrbitalSpace;
 
@@ -76,6 +78,8 @@ class PSI_API Wavefunction : public BaseWavefunction, public std::enable_shared_
    protected:
     /// AO2SO conversion matrix (AO in rows, SO in cols)
     SharedMatrix AO2SO_;
+
+    std::shared_ptr<Wavefunction> reference_wavefunction_;
 
     /// Total alpha and beta electrons
     int nalpha_, nbeta_;
@@ -263,6 +267,16 @@ class PSI_API Wavefunction : public BaseWavefunction, public std::enable_shared_
      * @param doccpi the new list of doubly occupied orbitals per irrep
      */
     void force_occpi(const Dimension& input_doccpi, const Dimension& input_soccpi);
+
+    /**
+     * @brief Expert specialized use only. Forces the alpha and beta occupations per irrep
+     * directly, the (alpha, beta) counterpart to force_occpi()'s (doubly, singly) occupied
+     * form and the shape HF::next_occupation() returns. Keeps nalphapi_/nbetapi_/nalpha_/nbeta_
+     * in step but makes no other array consistent, so caution is advised.
+     * @param input_nalphapi the new list of alpha electrons per irrep
+     * @param input_nbetapi the new list of beta electrons per irrep
+     */
+    void force_occupation(const Dimension& input_nalphapi, const Dimension& input_nbetapi);
 
     /// Return the number of alpha electrons
     int nalpha() const { return nalpha_; }

@@ -46,7 +46,6 @@ class Molecule;
 class BasisSet;
 class IntegralFactory;
 class MintsHelper;
-class MatrixFactory;
 class Options;
 class SOBasisSet;
 class PCM;
