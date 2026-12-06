@@ -79,8 +79,6 @@ class PSI_API Wavefunction : public BaseWavefunction, public std::enable_shared_
     /// AO2SO conversion matrix (AO in rows, SO in cols)
     SharedMatrix AO2SO_;
 
-    std::shared_ptr<Wavefunction> reference_wavefunction_;
-
     /// Total alpha and beta electrons
     int nalpha_, nbeta_;
 

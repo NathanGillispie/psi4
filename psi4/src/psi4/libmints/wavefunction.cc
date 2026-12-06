@@ -668,12 +668,6 @@ void Wavefunction::force_occupation(const Dimension &input_nalphapi, const Dimen
     nbeta_ = nbetapi_.sum();
 }
 
-void Wavefunction::set_frzvpi(const Dimension &frzvpi) {
-    for (int h = 0; h < nirrep_; h++) {
-        frzvpi_[h] = frzvpi[h];
-    }
-}
-
 SharedMatrix Wavefunction::Ca() const {
     if (!Ca_) {
         if (!reference_wavefunction_)
